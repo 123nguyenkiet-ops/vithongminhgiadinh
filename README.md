@@ -1,22 +1,25 @@
-# Soroban Project
+# Family Smart Wallet (Soroban Smart Contract)
 
-## Project Structure
+A non-custodial Smart Account / Account Abstraction wallet designed for family expense management built on the **Stellar Soroban** network using **Rust**.
 
-This repository uses the recommended structure for a Soroban project:
+## Features
 
-```text
-.
-├── contracts
-│   └── hello_world
-│       ├── src
-│       │   ├── lib.rs
-│       │   └── test.rs
-│       └── Cargo.toml
-├── Cargo.toml
-└── README.md
-```
+* **Daily Spending Limits (Allowance):** Guardians (Parents) can set customized daily allowance limits for specific family members (Children).
+* **Automatic 24h Reset:** The accumulated spent amount automatically resets after 24 hours from the first transaction in that cycle.
+* **Fee Abstraction (Paymaster Support):** Enables meta-transactions where a third-party (Relayer) pays the network fees in XLM, while the wallet reimburses the relayer seamlessly using standard tokens (e.g., USDC).
 
-- New Soroban contracts can be put in `contracts`, each in their own directory. There is already a `hello_world` contract in there to get you started.
-- If you initialized this project with any other example contracts via `--with-example`, those contracts will be in the `contracts` directory as well.
-- Contracts should have their own `Cargo.toml` files that rely on the top-level `Cargo.toml` workspace for their dependencies.
-- Frontend libraries can be added to the top-level directory as well. If you initialized this project with a frontend template via `--frontend-template` you will have those files already included.
+---
+
+## Contract Deployment Details
+
+* **Network:** Stellar Testnet
+* **Contract ID:** `CBPWC7HFENRHZEPX3OLM3BN4FBMQZC2QUXASCME4TXA5C6DL2M7DNM4M`
+
+To inspect the deployed contract's interface and WASM bytecode structure, execute the following command in your terminal:
+
+```bash
+stellar contract inspect \
+  --id CBPWC7HFENRHZEPX3OLM3BN4FBMQZC2QUXASCME4TXA5C6DL2M7DNM4M \
+  --network testnet
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/817b0d8d-24a2-4e3d-9ada-64f28358b247" />
